@@ -27,8 +27,8 @@ header h1{flex:1;font-size:1.125rem;font-weight:600;letter-spacing:-.025em;white
 .back{margin-left:-12px}
 .ic{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%}
 .dot{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--brand);color:var(--onbrand);box-shadow:0 0 0 2px var(--bg);font-size:11px;line-height:18px;font-weight:600}
-main{flex:1;outline:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 96px}
-main.glow{background:radial-gradient(85% 250px at 50% 84px,var(--glow),transparent)}
+main{flex:1;outline:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 88px}
+main.glow{padding:0 10px 88px;background:radial-gradient(90% 190px at 50% 20px,var(--glow),transparent)}
 main>*{animation:rise .35s var(--ease) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 nav{flex:none;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px max(8px,env(safe-area-inset-bottom))}
@@ -38,11 +38,10 @@ nav [aria-current]{color:var(--brand);font-weight:600}
 nav [aria-current] i{background:var(--tint)}
 
 /* 목록 */
-.hello{text-align:center;font-size:1.3125rem;font-weight:300;line-height:1.45;letter-spacing:-.03em;padding:44px 0 22px;background:linear-gradient(100deg,var(--brand) 15%,var(--ink) 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
-.chips{display:flex;justify-content:center;gap:6px;padding-bottom:22px}
+.chips{display:flex;gap:4px;padding:6px 0}
 .chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid transparent;color:var(--sub);font-size:.9375rem;transition:background .2s}
 .chip[aria-pressed=true]{background:var(--card);border-color:var(--line);color:var(--brand);font-weight:600;box-shadow:var(--soft)}
-article{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 8px;margin-bottom:14px;box-shadow:var(--soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 14px 4px;margin-bottom:8px;box-shadow:var(--soft)}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--brand);font-weight:500;font-size:.9375rem}
 .av.s{width:32px;height:32px;font-size:.8125rem}
 .av.l{width:80px;height:80px;font-size:1.75rem;font-weight:400}
@@ -51,19 +50,19 @@ article{background:var(--card);border:1px solid var(--line);border-radius:24px;p
 .who b{font-weight:600;font-size:.9375rem}
 .who div span:not(.av),.t{display:block;color:var(--sub);font-size:.8125rem}
 .who>.ic{margin-right:-10px;color:var(--sub)}
-.open{display:block;width:100%;text-align:left;margin-top:14px}
+.open{display:block;width:100%;text-align:left;margin-top:10px}
 .ref{color:var(--brand);font-weight:600;font-size:.9375rem;margin-bottom:4px}
 .txt{white-space:pre-wrap}
 .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-top:14px;background:var(--fill)}
+.pic{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-top:10px;background:var(--fill)}
 .th li{display:flex;gap:10px;padding:3px 0}
 .th svg{margin-top:.36rem;color:var(--brand);opacity:.65}
-.act{display:flex;gap:8px;margin:4px 0 0 -10px;color:var(--sub);font-size:.9375rem}
+.act{display:flex;gap:8px;margin:0 0 0 -10px;color:var(--sub);font-size:.9375rem}
 .act button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px}
 .on{color:var(--love)}
 .on svg{fill:currentColor;animation:pop .3s var(--ease)}
 @keyframes pop{40%{transform:scale(1.22)}}
-.item{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;margin-bottom:12px;box-shadow:var(--soft)}
+.item{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px;margin-bottom:8px;box-shadow:var(--soft)}
 .item .pic{width:92px;height:92px;aspect-ratio:1;margin:0;flex:none;border-radius:16px}
 .item>div{flex:1}
 .item h2{font-size:1rem;font-weight:600;line-height:1.45}

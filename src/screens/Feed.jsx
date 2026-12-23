@@ -85,7 +85,6 @@ export default function Feed({ kind }) {
         </button>
       </header>
       <main ref={view} className="glow" onScroll={(e) => { memory[kind].scroll = e.currentTarget.scrollTop; }}>
-        <p className="hello">{k.hello}</p>
         <div className="chips">
           {k.filters.map((label) => (
             <button key={label} className="chip" aria-pressed={filterKey(label) === filter} onClick={() => choose(filterKey(label))}>{label}</button>
