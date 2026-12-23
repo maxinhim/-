@@ -2,11 +2,11 @@ import { useState } from 'react';
 import * as api from '../lib/api.js';
 import { go } from '../lib/router.js';
 import { errorText, when } from '../lib/format.js';
-import { Avatar, Flower, Icon, Sheet, useApp } from '../ui.jsx';
+import { Avatar, Icon, Leaf, Sheet, useApp } from '../ui.jsx';
 
 export function PostBody({ post, clamp }) {
   if (post.kind === 'thanks') {
-    return <ul className="th">{post.items.map((x, i) => <li key={i}><Flower size={18} /><span>{x}</span></li>)}</ul>;
+    return <ul className="th">{post.items.map((x, i) => <li key={i}><Leaf i={i} size={18} /><span>{x}</span></li>)}</ul>;
   }
   return (
     <>

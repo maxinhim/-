@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import logo from '../assets/logo.png';
 import { supabase } from '../lib/supabase.js';
 import * as api from '../lib/api.js';
 import { go } from '../lib/router.js';
@@ -52,7 +53,8 @@ export default function Me({ tab }) {
         )}
         <p className="lab">글자 크기</p>
         <Segments options={[['normal', '보통'], ['large', '크게'], ['huge', '아주 크게']]} value={font} onChange={setFont} />
-        <button className="link" style={{ marginTop: 28 }} onClick={() => supabase.auth.signOut({ scope: 'local' })}>로그아웃</button>
+        <div className="church"><img src={logo} alt="대한예수교장로회 사랑이 꽃피는교회" /></div>
+        <button className="link" onClick={() => supabase.auth.signOut({ scope: 'local' })}>로그아웃</button>
       </main>
     </>
   );

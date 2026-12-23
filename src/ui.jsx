@@ -24,14 +24,19 @@ export const Icon = ({ name, size = 24 }) => (
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{PATHS[name]}</svg>
 );
 
-export const Flower = ({ size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="12" cy="6.3" rx="3.9" ry="5" transform={`rotate(${a} 12 12)`} />)}
-    <circle cx="12" cy="12" r="2.6" fill="#ffd45e" />
-  </svg>
-);
+// 교회 아이콘의 하트 잎
+const LEAVES = [['--lime', -24], ['--green', 14], ['--orange', -10], ['--red', 20]];
 
-const COLORS = ['#ffd3df', '#ffe2b8', '#cfe6d2', '#cfe0f5', '#e3d6f2'];
+export function Leaf({ i = 0, size = 24, style }) {
+  const [color, turn] = LEAVES[i % LEAVES.length];
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" style={{ color: `var(${color})`, ...style }} fill="currentColor" aria-hidden="true">
+      <path d="M12 21C5 16 2 12.5 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5C22 12.5 19 16 12 21z" transform={`rotate(${turn} 12 12)`} />
+    </svg>
+  );
+}
+
+const COLORS = ['#cfe3f5', '#e1efb8', '#c9ecd3', '#ffe2b5', '#fbd0d1'];
 
 export function Avatar({ name = '', size = '' }) {
   const color = COLORS[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % COLORS.length];
@@ -60,7 +65,7 @@ export const BackHeader = ({ title, fallback, children }) => (
   </header>
 );
 
-export const Empty = ({ children }) => <div className="empty"><Flower size={40} />{children}</div>;
+export const Empty = ({ children }) => <div className="empty"><div className="leaves">{[0, 1, 2].map((i) => <Leaf key={i} i={i} size={30} />)}</div>{children}</div>;
 
 export const Failed = ({ onRetry }) => (
   <div className="empty">불러오지 못했어요.<button className="link" onClick={onRetry}>다시 시도</button></div>

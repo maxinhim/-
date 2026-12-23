@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import emblem from '../assets/emblem-small.png';
 import * as api from '../lib/api.js';
 import { go } from '../lib/router.js';
 import { when } from '../lib/format.js';
 import { KINDS } from '../lib/kinds.js';
-import { Avatar, Empty, Failed, Flower, Icon, Photo, ShareBadge, useApp } from '../ui.jsx';
+import { Avatar, Empty, Failed, Icon, Photo, ShareBadge, useApp } from '../ui.jsx';
 import { PostActions, PostAuthor, PostBody } from './PostParts.jsx';
 
 const FILTER_KEYS = { 전체: 'all', 나눔중: 'open' };
@@ -75,7 +76,7 @@ export default function Feed({ kind }) {
   return (
     <>
       <header>
-        <h1 className="logo"><span style={{ color: 'var(--pink)' }}><Flower size={28} /></span>꽃피는톡</h1>
+        <h1 className="logo"><img src={emblem} alt="" />꽃피는톡</h1>
         <button className="ic" onClick={() => go('alerts')} aria-label={unread ? `알림 ${unread}개` : '알림'}>
           <Icon name="bell" size={25} />{unread > 0 && <span className="dot">{unread > 99 ? '99+' : unread}</span>}
         </button>
@@ -83,12 +84,12 @@ export default function Feed({ kind }) {
           <Avatar name={me.name} size="s" />{pending > 0 && <span className="dot">{pending}</span>}
         </button>
       </header>
+      <div className="chips">
+        {k.filters.map((label) => (
+          <button key={label} className="chip" aria-pressed={filterKey(label) === filter} onClick={() => choose(filterKey(label))}>{label}</button>
+        ))}
+      </div>
       <main ref={view} onScroll={(e) => { memory[kind].scroll = e.currentTarget.scrollTop; }}>
-        <div className="chips">
-          {k.filters.map((label) => (
-            <button key={label} className="chip" aria-pressed={filterKey(label) === filter} onClick={() => choose(filterKey(label))}>{label}</button>
-          ))}
-        </div>
         {failed && !data && <Failed onRetry={() => load(20)} />}
         {data?.posts.length === 0 && <Empty>아직 글이 없어요.<br />첫 글을 남겨보세요.</Empty>}
         {data?.posts.map((p) => (kind === 'share'
