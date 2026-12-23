@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import logo from '../assets/logo.png';
 import { supabase } from '../lib/supabase.js';
 import * as api from '../lib/api.js';
 import { go } from '../lib/router.js';
 import { errorText } from '../lib/format.js';
 import { KINDS } from '../lib/kinds.js';
-import { Avatar, BackHeader, Segments, useApp } from '../ui.jsx';
+import { Avatar, BackHeader, ChurchLogo, Segments, useApp } from '../ui.jsx';
 import { showMine } from './Feed.jsx';
 
 export default function Me({ tab }) {
@@ -53,7 +52,7 @@ export default function Me({ tab }) {
         )}
         <p className="lab">글자 크기</p>
         <Segments options={[['normal', '보통'], ['large', '크게'], ['huge', '아주 크게']]} value={font} onChange={setFont} />
-        <div className="church"><img src={logo} alt="대한예수교장로회 사랑이 꽃피는교회" /></div>
+        <ChurchLogo className="church" />
         <button className="link" onClick={() => supabase.auth.signOut({ scope: 'local' })}>로그아웃</button>
       </main>
     </>

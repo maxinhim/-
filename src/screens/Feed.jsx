@@ -84,12 +84,13 @@ export default function Feed({ kind }) {
           <Avatar name={me.name} size="s" />{pending > 0 && <span className="dot">{pending}</span>}
         </button>
       </header>
-      <div className="chips">
-        {k.filters.map((label) => (
-          <button key={label} className="chip" aria-pressed={filterKey(label) === filter} onClick={() => choose(filterKey(label))}>{label}</button>
-        ))}
-      </div>
-      <main ref={view} onScroll={(e) => { memory[kind].scroll = e.currentTarget.scrollTop; }}>
+      <main ref={view} className="glow" onScroll={(e) => { memory[kind].scroll = e.currentTarget.scrollTop; }}>
+        <p className="hello">{k.hello}</p>
+        <div className="chips">
+          {k.filters.map((label) => (
+            <button key={label} className="chip" aria-pressed={filterKey(label) === filter} onClick={() => choose(filterKey(label))}>{label}</button>
+          ))}
+        </div>
         {failed && !data && <Failed onRetry={() => load(20)} />}
         {data?.posts.length === 0 && <Empty>아직 글이 없어요.<br />첫 글을 남겨보세요.</Empty>}
         {data?.posts.map((p) => (kind === 'share'

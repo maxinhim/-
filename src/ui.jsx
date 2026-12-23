@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
+import logo from './assets/logo.png';
 import { back } from './lib/router.js';
 import { SHARE_STATUS } from './lib/kinds.js';
 
@@ -20,28 +21,16 @@ const PATHS = {
 };
 
 export const Icon = ({ name, size = 24 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{PATHS[name]}</svg>
 );
 
-// 교회 아이콘의 하트 잎
-const LEAVES = [['--lime', -24], ['--green', 14], ['--orange', -10], ['--red', 20]];
+export const Avatar = ({ name = '', size = '' }) => <span className={`av ${size}`} aria-hidden="true">{[...name][0]}</span>;
 
-export function Leaf({ i = 0, size = 24, style }) {
-  const [color, turn] = LEAVES[i % LEAVES.length];
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" style={{ color: `var(${color})`, ...style }} fill="currentColor" aria-hidden="true">
-      <path d="M12 21C5 16 2 12.5 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5C22 12.5 19 16 12 21z" transform={`rotate(${turn} 12 12)`} />
-    </svg>
-  );
-}
-
-const COLORS = ['#cfe3f5', '#e1efb8', '#c9ecd3', '#ffe2b5', '#fbd0d1'];
-
-export function Avatar({ name = '', size = '' }) {
-  const color = COLORS[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % COLORS.length];
-  return <span className={`av ${size}`} style={{ background: color }} aria-hidden="true">{[...name][0]}</span>;
-}
+// 흰색 로고 그림을 틀로 삼아 화면 색에 맞춰 칠한다 (styles.css의 .word)
+export const ChurchLogo = ({ className = '' }) => (
+  <div className={`word ${className}`} style={{ '--logo': `url("${logo}")` }} role="img" aria-label="대한예수교장로회 사랑이 꽃피는교회" />
+);
 
 export const Segments = ({ options, value, onChange }) => (
   <div className="seg">
@@ -65,7 +54,7 @@ export const BackHeader = ({ title, fallback, children }) => (
   </header>
 );
 
-export const Empty = ({ children }) => <div className="empty"><div className="leaves">{[0, 1, 2].map((i) => <Leaf key={i} i={i} size={30} />)}</div>{children}</div>;
+export const Empty = ({ children }) => <div className="empty"><Icon name="heart" size={30} />{children}</div>;
 
 export const Failed = ({ onRetry }) => (
   <div className="empty">불러오지 못했어요.<button className="link" onClick={onRetry}>다시 시도</button></div>

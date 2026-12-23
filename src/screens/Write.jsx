@@ -3,7 +3,7 @@ import * as api from '../lib/api.js';
 import { back, finish } from '../lib/router.js';
 import { errorText } from '../lib/format.js';
 import { KINDS } from '../lib/kinds.js';
-import { BackHeader, Empty, Failed, Icon, Leaf, Photo, Segments, useApp } from '../ui.jsx';
+import { BackHeader, Empty, Failed, Icon, Photo, Segments, useApp } from '../ui.jsx';
 import { showAll } from './Feed.jsx';
 
 const BLANK = { ref: '', body: '', items: ['', '', ''], title: '', place: '', is_private: false };
@@ -106,7 +106,7 @@ function Editor({ kind, original, initial }) {
             <>
               <p className="lab">오늘의 감사</p>
               {d.items.map((x, i) => (
-                <div className="g3" key={i}><Leaf i={i} size={22} />
+                <div className="g3" key={i}><Icon name="heart" size={20} />
                   <input className="f" maxLength={200} aria-label={`감사 ${i + 1}`} placeholder="감사한 일" value={x}
                     ref={(el) => { if (el && focusLast.current && i === d.items.length - 1) { focusLast.current = false; el.focus(); } }}
                     onChange={(e) => set({ items: d.items.map((y, j) => (j === i ? e.target.value : y)) })} />
