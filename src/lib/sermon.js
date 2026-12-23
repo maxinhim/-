@@ -29,11 +29,3 @@ const splitVerse = (line) => {
 };
 
 export const parseScripture = (text) => lines(text).filter(Boolean).map((l) => splitVerse(l) ?? { type: 'text', text: l });
-
-export const parseManuscript = (text) => lines(text).map((line) => {
-  if (!line) return { type: 'gap' };
-  if (/^(서론|본론|결론)$/.test(line)) return { type: 'part', text: line };
-  if (/^\d+\. /.test(line)) return { type: 'heading', text: line };
-  if (/^(\d+\) |예\s?\d*\)|적용$)/.test(line)) return { type: 'sub', text: line };
-  return splitVerse(line) ?? { type: 'text', text: line };
-});

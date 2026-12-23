@@ -26,7 +26,6 @@ create table public.sermons (
   passage text not null check (char_length(btrim(passage)) between 1 and 60),
   scripture text not null default '' check (char_length(scripture) <= 20000),
   summary text not null default '' check (char_length(summary) <= 20000),
-  manuscript text not null default '' check (char_length(manuscript) <= 100000),
   created_at timestamptz not null default now()
 );
 
@@ -179,8 +178,8 @@ revoke all on public.profiles, public.sermons, public.posts, public.comments, pu
 
 grant select on public.profiles, public.sermons, public.posts, public.comments, public.likes, public.notifications to authenticated;
 grant update (name) on public.profiles to authenticated;
-grant insert (preached_on, title, subtitle, passage, scripture, summary, manuscript),
-  update (preached_on, title, subtitle, passage, scripture, summary, manuscript) on public.sermons to authenticated;
+grant insert (preached_on, title, subtitle, passage, scripture, summary),
+  update (preached_on, title, subtitle, passage, scripture, summary) on public.sermons to authenticated;
 grant insert (kind, sermon_id, ref, body, items, title, place, image_path, is_private) on public.posts to authenticated;
 grant update (ref, body, items, title, place, image_path, is_private, share_status) on public.posts to authenticated;
 grant insert (post_id, body) on public.comments to authenticated;

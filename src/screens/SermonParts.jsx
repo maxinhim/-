@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { parseManuscript, parseScripture, parseSummary } from '../lib/sermon.js';
+import { parseScripture, parseSummary } from '../lib/sermon.js';
 import { Icon, Segments } from '../ui.jsx';
 
 const Verse = ({ number, text }) => <div className="verse"><sup>{number}</sup><span>{text}</span></div>;
@@ -27,21 +27,7 @@ const Scripture = ({ text }) => (
   </div>
 );
 
-const BLOCKS = {
-  gap: () => <div className="gap" />,
-  part: ({ text }) => <h3 className="part">{text}</h3>,
-  heading: ({ text }) => <h3>{text}</h3>,
-  sub: ({ text }) => <h4>{text}</h4>,
-  verse: Verse,
-  text: ({ text }) => <p>{text}</p>,
-};
-
-function Manuscript({ text }) {
-  const blocks = useMemo(() => parseManuscript(text), [text]);
-  return <div className="script">{blocks.map((b, i) => { const Block = BLOCKS[b.type]; return <Block key={i} {...b} />; })}</div>;
-}
-
-const TABS = [['summary', '요약', Summary], ['scripture', '성경 본문', Scripture], ['manuscript', '설교문', Manuscript]];
+const TABS = [['summary', '요약', Summary], ['scripture', '성경 본문', Scripture]];
 
 export const hasSermonText = (sermon) => TABS.some(([key]) => sermon[key].trim());
 
@@ -63,7 +49,7 @@ export function SermonPeek({ sermon }) {
   return (
     <div className="peek" onMouseDown={(e) => e.target.closest('button') && e.preventDefault()}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <Icon name="read" size={20} /><span>설교 요약</span><Icon name="down" size={20} />
+        <Icon name="read" size={20} /><span>설교 요약</span><small>{open ? '접기' : '펼치기'}</small><Icon name="down" size={20} />
       </button>
       <div className="peekbody" hidden={!open}><SermonTabs sermon={sermon} /></div>
     </div>

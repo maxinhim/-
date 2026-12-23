@@ -116,7 +116,7 @@ function Editor({ kind, original, sermon, initial }) {
       {sermon && hasSermonText(sermon) && <SermonPeek sermon={sermon} />}
       <main>
         <form id="write" onSubmit={submit}>
-          {sermon && <p className="where">{boardName(sermon.preached_on)} 게시판</p>}
+          {sermon && <div className="mine"><h2>내 묵상</h2><span className="t">{boardName(sermon.preached_on)} 게시판</span></div>}
           {kind === 'morning' && <>{field('ref', '말씀', '예: 시편 23편 1절')}{area('묵상', '말씀을 읽고 든 생각을 적어보세요')}</>}
           {kind === 'thanks' && (
             <>

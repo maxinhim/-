@@ -35,8 +35,8 @@ export default function SermonForm({ id }) {
 function Editor({ title, sermon }) {
   const { say } = useApp();
   const [d, setD] = useState({
-    preached_on: lastSunday(), title: '', subtitle: '', passage: '', scripture: '', summary: '', manuscript: '',
-    ...(sermon && Object.fromEntries(['preached_on', 'title', 'subtitle', 'passage', 'scripture', 'summary', 'manuscript'].map((k) => [k, sermon[k]]))),
+    preached_on: lastSunday(), title: '', subtitle: '', passage: '', scripture: '', summary: '',
+    ...(sermon && Object.fromEntries(['preached_on', 'title', 'subtitle', 'passage', 'scripture', 'summary'].map((k) => [k, sermon[k]]))),
   });
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -107,7 +107,6 @@ function Editor({ title, sermon }) {
           {field('passage', '성경 구절', { maxLength: 60, placeholder: '예: 시편 2편 1-12절' })}
           {area('summary', '설교 요약', { rows: 10, maxLength: 20000, placeholder: SUMMARY_FORMAT })}
           {area('scripture', '성경 본문', { rows: 6, maxLength: 20000, placeholder: '한 줄에 한 절씩, 절 번호로 시작해주세요' })}
-          {area('manuscript', '설교문', { rows: 10, maxLength: 100000, placeholder: '설교문 전체를 붙여넣어 주세요' })}
         </form>
         {sermon && <button className="link" onClick={() => setAsking(true)}>게시판 삭제</button>}
       </main>
