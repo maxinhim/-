@@ -144,6 +144,45 @@ main.login{background:radial-gradient(95% 340px at 50% 150px,var(--glow),transpa
 .auth .btn{margin-top:26px}
 .err{color:var(--love);font-size:.9375rem;margin-top:14px}
 
+/* 주차별 게시판과 설교 */
+.week{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px 18px;margin-bottom:8px;box-shadow:var(--soft)}
+.week .top{display:flex;align-items:center;gap:8px;font-size:1.0625rem;font-weight:600;letter-spacing:-.02em}
+.week .st{font-size:.75rem}
+.week h2{font-size:.9375rem;font-weight:400;margin-top:3px;line-height:1.5}
+.week .t{margin-top:5px}
+.sermon{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 16px 14px;margin:8px 0;box-shadow:var(--soft)}
+.sermon h2{font-size:1.125rem;font-weight:600;line-height:1.45;letter-spacing:-.025em}
+.sermon .t{margin-top:2px;font-size:.875rem}
+.sermon .btn{min-height:46px;margin-top:12px;background:var(--tint);color:var(--brand);font-size:.9375rem}
+.sermon .link{margin:4px 0 -8px}
+.lede{font-size:1.0625rem;font-weight:300;line-height:1.75;padding:18px 2px 6px}
+.point{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+.point h3{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+.point h3 small{color:var(--sub);font-size:.8125rem;font-weight:400;white-space:nowrap}
+.point .answer{color:var(--brand);font-weight:500;margin-top:4px}
+.point ul{margin-top:8px}
+.point li{position:relative;padding:3px 0 3px 15px}
+.point li::before{content:"";position:absolute;left:2px;top:.95em;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.45}
+.point .apply{background:var(--tint);border-radius:16px;padding:11px 15px;margin-top:10px}
+.point .apply b{color:var(--brand);font-weight:600;margin-right:7px}
+.script{padding-top:12px}
+.script p{margin-bottom:2px}
+.script .gap{height:.85em}
+.script h3{margin:26px 0 8px;font-size:1.125rem;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+.script h3.part{color:var(--sub);font-size:.875rem;font-weight:500;margin-bottom:0}
+.script h4{margin:14px 0 4px;font-size:.9375rem;font-weight:600;color:var(--brand)}
+.verse{display:flex;gap:9px;padding:3px 0}
+.verse sup{flex:none;min-width:1.1em;font-size:.75rem;line-height:1.7rem;color:var(--brand);text-align:right}
+.script .verse{padding:3px 12px 3px 6px;background:var(--fill)}
+.where{color:var(--brand);font-size:.875rem;font-weight:500;padding-top:8px}
+/* 묵상을 쓰면서 여닫는 설교 요약 */
+.peek{flex:none;display:flex;flex-direction:column;max-height:52%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--soft);z-index:3}
+.peek>button{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 18px;text-align:left;color:var(--brand);font-weight:500;font-size:.9375rem}
+.peek>button span{flex:1}
+.peek>button svg{transition:transform .25s var(--ease)}
+.peek>button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.peekbody{overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px;font-size:.9375rem}
+
 /* 겹쳐 뜨는 것 */
 #sheet{position:absolute;inset:0;background:#0f1c2947;z-index:9;display:flex;align-items:flex-end;animation:fade .2s}
 @keyframes fade{from{opacity:0}}

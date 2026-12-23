@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as api from '../lib/api.js';
 import { back } from '../lib/router.js';
-import { errorText, when } from '../lib/format.js';
+import { boardName, errorText, when } from '../lib/format.js';
 import { KINDS, SHARE_STATUS, WANT_TEXT } from '../lib/kinds.js';
 import { Avatar, BackHeader, Empty, Failed, Icon, Photo, Segments, ShareBadge, useApp } from '../ui.jsx';
 import WriteButton from '../WriteButton.jsx';
@@ -49,8 +49,8 @@ export default function Post({ id, tab }) {
     if (body) run(() => api.addComment(id, body), () => { setText(''); end.current?.scrollIntoView({ block: 'end' }); });
   };
 
-  const fallback = post?.kind ?? tab;
-  const header = <BackHeader title={post ? KINDS[post.kind].name : ''} fallback={fallback} />;
+  const fallback = post?.sermon_id ? `board-${post.sermon_id}` : post?.kind ?? tab;
+  const header = <BackHeader title={post?.sermon ? boardName(post.sermon.preached_on) : post ? KINDS[post.kind].name : ''} fallback={fallback} />;
   if (!post) {
     return <>{header}<main>{failed ? <Failed onRetry={load} /> : post === null && <Empty>삭제되었거나 볼 수 없는 글이에요.</Empty>}</main></>;
   }
@@ -96,7 +96,7 @@ export default function Post({ id, tab }) {
         ))}
         <div ref={end} />
       </main>
-      <WriteButton />
+      <WriteButton board={post.sermon_id} />
       <form className="bar" onSubmit={send}>
         <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} autoComplete="off" aria-label="댓글" placeholder="댓글을 입력하세요" />
         <button className="send" aria-label="댓글 보내기" disabled={busy}><Icon name="send" /></button>

@@ -17,10 +17,24 @@ create table public.profiles (
   created_at timestamptz not null default now()
 );
 
+-- 주차별 게시판. 주일 설교 하나가 게시판 하나가 된다
+create table public.sermons (
+  id bigint generated always as identity primary key,
+  preached_on date not null unique,
+  title text not null check (char_length(btrim(title)) between 1 and 100),
+  subtitle text not null default '' check (char_length(subtitle) <= 100),
+  passage text not null check (char_length(btrim(passage)) between 1 and 60),
+  scripture text not null default '' check (char_length(scripture) <= 20000),
+  summary text not null default '' check (char_length(summary) <= 20000),
+  manuscript text not null default '' check (char_length(manuscript) <= 100000),
+  created_at timestamptz not null default now()
+);
+
 create table public.posts (
   id bigint generated always as identity primary key,
   kind text not null check (kind in ('morning', 'thanks', 'share')),
   author_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  sermon_id bigint references public.sermons (id) on delete restrict,
   ref text not null default '' check (char_length(ref) <= 60),
   body text not null default '' check (char_length(body) <= 3000),
   items text[] not null default '{}' check (cardinality(items) <= 10 and char_length(array_to_string(items, '')) <= 2000),
@@ -30,6 +44,7 @@ create table public.posts (
   is_private boolean not null default false,
   share_status text not null default 'open' check (share_status in ('open', 'reserved', 'done')),
   created_at timestamptz not null default now(),
+  constraint posts_board check ((kind = 'morning') = (sermon_id is not null)),
   constraint posts_content check (
     (kind = 'morning' and btrim(body) <> '')
     or (kind = 'thanks' and cardinality(items) > 0)
@@ -37,6 +52,7 @@ create table public.posts (
   )
 );
 create index posts_feed on public.posts (kind, created_at desc);
+create index posts_board on public.posts (sermon_id, created_at desc) where sermon_id is not null;
 create index posts_author on public.posts (author_id);
 create index posts_image on public.posts (image_path) where image_path is not null;
 
@@ -158,19 +174,22 @@ grant execute on function public.set_member_status(uuid, text) to authenticated;
 
 -- 테이블 권한: 로그인하지 않은 사람은 아무것도 볼 수 없다 ----------------------------------
 
-revoke all on public.profiles, public.posts, public.comments, public.likes, public.notifications
+revoke all on public.profiles, public.sermons, public.posts, public.comments, public.likes, public.notifications
   from anon, authenticated;
 
-grant select on public.profiles, public.posts, public.comments, public.likes, public.notifications to authenticated;
+grant select on public.profiles, public.sermons, public.posts, public.comments, public.likes, public.notifications to authenticated;
 grant update (name) on public.profiles to authenticated;
-grant insert (kind, ref, body, items, title, place, image_path, is_private) on public.posts to authenticated;
+grant insert (preached_on, title, subtitle, passage, scripture, summary, manuscript),
+  update (preached_on, title, subtitle, passage, scripture, summary, manuscript) on public.sermons to authenticated;
+grant insert (kind, sermon_id, ref, body, items, title, place, image_path, is_private) on public.posts to authenticated;
 grant update (ref, body, items, title, place, image_path, is_private, share_status) on public.posts to authenticated;
 grant insert (post_id, body) on public.comments to authenticated;
 grant insert (post_id) on public.likes to authenticated;
 grant update (is_read) on public.notifications to authenticated;
-grant delete on public.posts, public.comments, public.likes to authenticated;
+grant delete on public.sermons, public.posts, public.comments, public.likes to authenticated;
 
 alter table public.profiles enable row level security;
+alter table public.sermons enable row level security;
 alter table public.posts enable row level security;
 alter table public.comments enable row level security;
 alter table public.likes enable row level security;
@@ -181,6 +200,15 @@ create policy "본인, 관리자, 승인된 교인끼리 조회" on public.profi
     or (status <> 'pending' and (select private.is_approved())));
 create policy "본인 이름 수정" on public.profiles for update to authenticated
   using (id = (select auth.uid())) with check (id = (select auth.uid()));
+
+create policy "승인된 교인 설교 조회" on public.sermons for select to authenticated
+  using ((select private.is_approved()));
+create policy "관리자 설교 등록" on public.sermons for insert to authenticated
+  with check ((select private.is_admin()));
+create policy "관리자 설교 수정" on public.sermons for update to authenticated
+  using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "관리자 설교 삭제" on public.sermons for delete to authenticated
+  using ((select private.is_admin()));
 
 create policy "승인된 교인 조회, 비공개 글은 본인만" on public.posts for select to authenticated
   using ((select private.is_approved()) and (not is_private or author_id = (select auth.uid())));

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import * as api from '../lib/api.js';
 import { back, finish } from '../lib/router.js';
-import { errorText } from '../lib/format.js';
+import { boardName, errorText } from '../lib/format.js';
 import { KINDS } from '../lib/kinds.js';
 import { BackHeader, Empty, Failed, Icon, Photo, Segments, useApp } from '../ui.jsx';
-import { showAll } from './Feed.jsx';
+import { forget } from './Feed.jsx';
+import { hasSermonText, SermonPeek } from './SermonParts.jsx';
 
 const BLANK = { ref: '', body: '', items: ['', '', ''], title: '', place: '', is_private: false };
 const draftKey = (me, kind) => `draft-${me}-${kind}`;
@@ -17,26 +18,38 @@ function loadDraft(key) {
   }
 }
 
-// kind가 있으면 새 글, id가 있으면 수정
-export default function Write({ kind, id }) {
+// kind가 있으면 새 글, id가 있으면 수정. 묵상은 sermonId의 게시판(없으면 가장 최근 게시판)에 올린다
+export default function Write({ kind, id, sermonId }) {
   const { me } = useApp();
-  const [original, setOriginal] = useState(undefined);
+  const [ready, setReady] = useState(kind && kind !== 'morning' ? {} : null);
   const [failed, setFailed] = useState(false);
-  const load = () => {
+  const load = async () => {
     setFailed(false);
-    api.getPost(id, me.id).then(setOriginal, () => setFailed(true));
+    try {
+      const original = id ? await api.getPost(id, me.id) : undefined;
+      const board = original?.sermon_id ?? sermonId;
+      const sermon = kind === 'morning' || original?.sermon_id ? await (board ? api.getSermon(board) : api.latestSermon()) : undefined;
+      setReady({ original, sermon });
+    } catch {
+      setFailed(true);
+    }
   };
-  useEffect(() => { if (id) load(); }, [id]);
+  useEffect(() => { if (!ready) load(); }, []);
 
-  if (!id) return <Editor kind={kind} initial={loadDraft(draftKey(me.id, kind))} />;
-  if (!original?.mine) {
-    return <><BackHeader title="글 수정" fallback="morning" /><main>{failed ? <Failed onRetry={load} /> : original !== undefined && <Empty>수정할 수 없는 글이에요.</Empty>}</main></>;
+  const problem = id && !ready?.original?.mine ? '수정할 수 없는 글이에요.' : kind === 'morning' && !ready?.sermon && '아직 이번 주 게시판이 없어요.';
+  if (!ready || problem) {
+    return <><BackHeader title={id ? '글 수정' : KINDS[kind].write} fallback="morning" /><main>{failed ? <Failed onRetry={load} /> : ready && <Empty>{problem}</Empty>}</main></>;
+  }
+  const { original, sermon } = ready;
+  if (!id) {
+    const draft = loadDraft(draftKey(me.id, kind));
+    return <Editor kind={kind} sermon={sermon} initial={{ ...draft, ref: draft.body ? draft.ref : sermon?.passage ?? '' }} />;
   }
   const { ref, body, items, title, place, is_private } = original;
-  return <Editor kind={original.kind} original={original} initial={{ ref, body, items, title, place, is_private }} />;
+  return <Editor kind={original.kind} original={original} sermon={sermon} initial={{ ref, body, items, title, place, is_private }} />;
 }
 
-function Editor({ kind, original, initial }) {
+function Editor({ kind, original, sermon, initial }) {
   const { me, say } = useApp();
   const [d, setD] = useState(initial);
   const [photo, setPhoto] = useState(null);
@@ -68,15 +81,16 @@ function Editor({ kind, original, initial }) {
     if (kind === 'share' && !d.title.trim()) return say('물건 이름을 적어주세요');
     setBusy(true);
     try {
-      await api.savePost(me.id, kind, { ...d, photo: photo?.blob, keepPhoto }, original);
+      await api.savePost(me.id, kind, { ...d, photo: photo?.blob, keepPhoto }, { original, sermonId: sermon?.id });
       if (original) {
         say('저장했어요');
         back(`post-${original.id}`);
       } else {
         localStorage.removeItem(draftKey(me.id, kind));
-        showAll(kind);
+        const list = sermon ? `board-${sermon.id}` : kind;
+        forget(list);
         say('올렸어요');
-        finish(kind);
+        finish(list);
       }
     } catch (err) {
       say(errorText(err));
@@ -99,8 +113,10 @@ function Editor({ kind, original, initial }) {
       <BackHeader title={original ? '글 수정' : KINDS[kind].write} fallback={original ? `post-${original.id}` : kind}>
         <button className="done" form="write" disabled={busy}>{busy ? '올리는 중' : original ? '저장' : '올리기'}</button>
       </BackHeader>
+      {sermon && hasSermonText(sermon) && <SermonPeek sermon={sermon} />}
       <main>
         <form id="write" onSubmit={submit}>
+          {sermon && <p className="where">{boardName(sermon.preached_on)} 게시판</p>}
           {kind === 'morning' && <>{field('ref', '말씀', '예: 시편 23편 1절')}{area('묵상', '말씀을 읽고 든 생각을 적어보세요')}</>}
           {kind === 'thanks' && (
             <>

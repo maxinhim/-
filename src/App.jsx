@@ -6,12 +6,14 @@ import { KINDS } from './lib/kinds.js';
 import { AppContext, Empty, Failed, Icon } from './ui.jsx';
 import WriteButton from './WriteButton.jsx';
 import Auth, { Waiting } from './screens/Auth.jsx';
-import Feed, { clearFeeds } from './screens/Feed.jsx';
+import Feed, { Board, clearFeeds } from './screens/Feed.jsx';
 import Post from './screens/Post.jsx';
 import Write from './screens/Write.jsx';
 import Alerts from './screens/Alerts.jsx';
 import Me from './screens/Me.jsx';
 import Members from './screens/Members.jsx';
+import Sermon from './screens/Sermon.jsx';
+import SermonForm from './screens/SermonForm.jsx';
 
 const FONT_SIZES = { normal: '16px', large: '18px', huge: '20.5px' };
 const loadFont = () => {
@@ -88,9 +90,10 @@ export default function App() {
 
 function Main() {
   const route = useRoute();
-  const [page, arg] = route.split('-');
+  const [page, arg, board] = route.split('-');
   const lastTab = useRef('morning');
   if (KINDS[page]) lastTab.current = page;
+  if (page === 'board' || page === 'sermon') lastTab.current = 'morning';
   const tab = lastTab.current;
 
   let screen;
@@ -99,12 +102,17 @@ function Main() {
     screen = <Post key={arg} id={arg} tab={tab} />;
     nav = false;
   } else if (page === 'write' && KINDS[arg]) {
-    screen = <Write key={route} kind={arg} />;
+    screen = <Write key={route} kind={arg} sermonId={arg === 'morning' ? board : undefined} />;
     nav = false;
   } else if (page === 'edit' && arg) {
     screen = <Write key={route} id={arg} />;
     nav = false;
-  } else if (page === 'alerts') screen = <Alerts tab={tab} />;
+  } else if (page === 'newboard' || (page === 'editboard' && arg)) {
+    screen = <SermonForm key={route} id={arg} />;
+    nav = false;
+  } else if (page === 'board' && arg) screen = <Board key={route} id={arg} />;
+  else if (page === 'sermon' && arg) screen = <Sermon key={route} id={arg} />;
+  else if (page === 'alerts') screen = <Alerts tab={tab} />;
   else if (page === 'me') screen = <Me tab={tab} />;
   else if (page === 'members') screen = <Members />;
   else screen = <Feed key={tab} kind={tab} />;
@@ -112,11 +120,11 @@ function Main() {
   return (
     <>
       {screen}
-      {nav && <WriteButton key={`write-button-${route}`} />}
+      {nav && <WriteButton key={`write-button-${route}`} board={page === 'board' || page === 'sermon' ? arg : undefined} />}
       {nav && (
         <nav aria-label="주요 메뉴">
           {Object.entries(KINDS).map(([key, k]) => (
-            <button key={key} aria-current={key === page ? 'page' : undefined}
+            <button key={key} aria-current={key === (page === 'board' || page === 'sermon' ? 'morning' : page) ? 'page' : undefined}
               onClick={() => (key === page ? document.querySelector('main')?.scrollTo(0, 0) : go(key))}>
               <i><Icon name={k.icon} size={26} /></i>{k.name}
             </button>

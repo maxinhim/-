@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as api from '../lib/api.js';
 import { go } from '../lib/router.js';
-import { errorText, when } from '../lib/format.js';
+import { boardName, errorText, when } from '../lib/format.js';
 import { Avatar, Icon, Sheet, useApp } from '../ui.jsx';
 
 export function PostBody({ post, clamp }) {
@@ -16,7 +16,7 @@ export function PostBody({ post, clamp }) {
   );
 }
 
-export function PostAuthor({ post, onDeleted }) {
+export function PostAuthor({ post, showBoard, onDeleted }) {
   const { me, say } = useApp();
   const [sheet, setSheet] = useState(null);
   const name = post.author?.name ?? '교인';
@@ -35,7 +35,7 @@ export function PostAuthor({ post, onDeleted }) {
   return (
     <div className="who">
       <Avatar name={name} />
-      <div><b>{name}</b><span>{when(post.created_at)}{post.is_private && ' · 나만 보기'}</span></div>
+      <div><b>{name}</b><span>{when(post.created_at)}{post.is_private && ' · 나만 보기'}{showBoard && post.sermon && ` · ${boardName(post.sermon.preached_on)} 게시판`}</span></div>
       {(post.mine || me.is_admin) && <button className="ic" aria-label="글 메뉴" onClick={() => setSheet('menu')}><Icon name="more" /></button>}
       {sheet === 'menu' && (
         <Sheet label="글 메뉴" onClose={() => setSheet(null)}>

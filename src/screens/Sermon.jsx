@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react';
+import * as api from '../lib/api.js';
+import { boardName } from '../lib/format.js';
+import { BackHeader, Empty, Failed } from '../ui.jsx';
+import { hasSermonText, SermonTabs } from './SermonParts.jsx';
+
+export function useSermon(id) {
+  const [sermon, setSermon] = useState(undefined);
+  const [failed, setFailed] = useState(false);
+  const load = () => {
+    setFailed(false);
+    api.getSermon(id).then(setSermon, () => setFailed(true));
+  };
+  useEffect(() => { if (id) load(); }, [id]);
+  return { sermon, failed, load };
+}
+
+export default function Sermon({ id }) {
+  const { sermon, failed, load } = useSermon(id);
+  return (
+    <>
+      <BackHeader title="설교 요약" fallback={`board-${id}`} />
+      <main>
+        {failed && <Failed onRetry={load} />}
+        {sermon === null && <Empty>삭제된 게시판이에요.</Empty>}
+        {sermon && (
+          <>
+            <div style={{ padding: '12px 0 14px' }}>
+              <h2 className="big" style={{ marginTop: 0 }}>{sermon.title}</h2>
+              <p className="t">{boardName(sermon.preached_on)} · {sermon.passage}</p>
+            </div>
+            {hasSermonText(sermon) ? <SermonTabs sermon={sermon} /> : <Empty>아직 설교 내용이 없어요.</Empty>}
+          </>
+        )}
+      </main>
+    </>
+  );
+}

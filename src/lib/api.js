@@ -1,7 +1,7 @@
 import { supabase } from './supabase.js';
 
 const PAGE = 20;
-const POST = '*, author:profiles!posts_author_id_fkey(name), likes(user_id), comments(count)';
+const POST = '*, author:profiles!posts_author_id_fkey(name), likes(user_id), comments(count), sermon:sermons(preached_on)';
 
 const must = ({ data, error }) => {
   if (error) throw error;
@@ -60,8 +60,9 @@ const shape = (me) => (p) => ({
   commentCount: p.comments[0]?.count ?? 0,
 });
 
-export async function listPosts(kind, filter, me, count = PAGE) {
+export async function listPosts({ kind, filter, sermonId }, me, count = PAGE) {
   let q = supabase.from('posts').select(POST).eq('kind', kind);
+  if (sermonId) q = q.eq('sermon_id', sermonId);
   if (filter === 'mine') q = q.eq('author_id', me);
   if (filter === 'open') q = q.eq('share_status', 'open');
   const rows = must(await q.order('created_at', { ascending: false }).order('id', { ascending: false }).range(0, count));
@@ -73,7 +74,7 @@ export async function getPost(id, me) {
   return row && shape(me)((await withPhotos([row]))[0]);
 }
 
-export async function savePost(me, kind, draft, original) {
+export async function savePost(me, kind, draft, { original, sermonId } = {}) {
   const fields = {
     ref: draft.ref.trim(),
     body: draft.body.trim(),
@@ -88,7 +89,7 @@ export async function savePost(me, kind, draft, original) {
   }
   try {
     if (original) must(await supabase.from('posts').update(fields).eq('id', original.id).select('id').single());
-    else must(await supabase.from('posts').insert({ kind, ...fields }));
+    else must(await supabase.from('posts').insert({ kind, sermon_id: sermonId, ...fields }));
   } catch (e) {
     if (draft.photo) await removePhoto(fields.image_path);
     throw e;
@@ -110,6 +111,23 @@ export async function setLike(id, me, on) {
     : await supabase.from('likes').delete().eq('post_id', id).eq('user_id', me);
   if (error && error.code !== '23505') throw error;
 }
+
+// 설교와 주차별 게시판 ------------------------------------------------------
+
+export const listBoards = async () =>
+  must(await supabase.from('sermons').select('id, preached_on, title, passage, posts(count)').order('preached_on', { ascending: false }))
+    .map((s) => ({ ...s, count: s.posts[0]?.count ?? 0 }));
+
+export const getSermon = async (id) => must(await supabase.from('sermons').select('*').eq('id', id).maybeSingle());
+
+export const latestSermon = async () =>
+  must(await supabase.from('sermons').select('*').order('preached_on', { ascending: false }).limit(1).maybeSingle());
+
+export const saveSermon = async (id, fields) => must(await (id
+  ? supabase.from('sermons').update(fields).eq('id', id)
+  : supabase.from('sermons').insert(fields)).select('id').single());
+
+export const deleteSermon = async (id) => must(await supabase.from('sermons').delete().eq('id', id).select('id').single());
 
 // 댓글 -------------------------------------------------------------------
 

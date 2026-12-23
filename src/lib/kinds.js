@@ -1,5 +1,5 @@
 export const KINDS = {
-  morning: { name: '아침묵상', icon: 'sun', write: '묵상 쓰기', filters: ['전체', '내 묵상'] },
+  morning: { name: '아침묵상', icon: 'sun', write: '묵상 쓰기', filters: ['주차별 게시판', '내 묵상'] },
   thanks: { name: '감사일기', icon: 'book', write: '감사일기 쓰기', filters: ['전체', '내 일기'] },
   share: { name: '물건나눔', icon: 'gift', write: '나눔 글쓰기', filters: ['전체', '나눔중', '내 나눔'] },
 };
