@@ -91,7 +91,7 @@ export default function App() {
 function Main() {
   const route = useRoute();
   const [page, arg, board] = route.split('-');
-  const lastTab = useRef('morning');
+  const lastTab = useRef('share');
   if (KINDS[page]) lastTab.current = page;
   if (page === 'board' || page === 'sermon') lastTab.current = 'morning';
   const tab = lastTab.current;
