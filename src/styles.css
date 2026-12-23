@@ -168,19 +168,22 @@ main.login{background:radial-gradient(95% 340px at 50% 150px,var(--glow),transpa
 .verse{display:flex;gap:9px;padding:3px 0}
 .verse sup{flex:none;min-width:1.1em;font-size:.75rem;line-height:1.7rem;color:var(--brand);text-align:right}
 /* 묵상을 쓰면서 여닫는 설교 요약. 글쓰기 영역과 헷갈리지 않게 파란 카드로 띄운다 */
-.peek{--edge:light-dark(#b5d3ee,#315a83);flex:none;display:flex;flex-direction:column;max-height:50%;margin:10px 10px 4px;overflow:hidden;background:light-dark(#e2effa,#16314c);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 20px light-dark(#1b3a5a1f,#0006);z-index:3}
-.peek>button{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:0 16px;text-align:left;color:var(--brand);font-weight:600;font-size:.9375rem}
+.peek{--edge:light-dark(#b5d3ee,#315a83);flex:none;display:flex;flex-direction:column;max-height:34%;margin:8px 10px 2px;overflow:hidden;background:light-dark(#e2effa,#16314c);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 20px light-dark(#1b3a5a1f,#0006);z-index:3}
+.peek>button{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 16px;text-align:left;color:var(--brand);font-weight:600;font-size:.9375rem}
 .peek>button span{flex:1}
 .peek>button small{font-size:.8125rem;font-weight:500}
 .peek>button svg:last-child{transition:transform .25s var(--ease);margin-left:-4px}
 .peek>button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
-.peekbody{overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 18px;border-top:1px solid var(--edge);font-size:.9375rem}
-.peek .seg{background:light-dark(#ffffff80,#0c1f32)}
+.peekbody{overflow-y:auto;overscroll-behavior:contain;padding:8px 14px 14px;border-top:1px solid var(--edge);font-size:.9375rem;line-height:1.6}
+.peek .seg{padding:3px;background:light-dark(#ffffff80,#0c1f32)}
 .peek .seg [aria-pressed=true]{background:light-dark(#fff,#2b5580);color:light-dark(#005baa,#fff);box-shadow:none}
+.peek .seg button{min-height:36px;font-size:.875rem}
 .peek .seg button,.peek small{color:light-dark(#4b6076,#b4c8db)}
 .peek .point{border-color:var(--edge)}
 .peek .point .apply{background:light-dark(#ffffffb3,#0c1f3299)}
-.peek .lede{font-size:1rem;font-weight:400}
+.peek .lede{font-size:.9375rem;font-weight:400;line-height:1.6;padding:10px 2px 0}
+.peek .point{margin-top:12px;padding-top:12px}
+.peek .point h3{font-size:1rem}
 .mine{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:12px}
 .mine h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em}
 
